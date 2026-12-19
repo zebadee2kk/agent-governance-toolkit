@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "agents": [
+    {
+      "id": "sample-agent",
+      "owner": "sample-owner",
+      "role": "operator",
+      "runtime": "local",
+      "enabled": false
+    }
+  ],
+  "tools": [
+    {
+      "id": "sample-tool",
+      "capability": "read",
+      "approval_required": true
+    }
+  ],
+  "rules": [
+    {
+      "agent_id": "sample-agent",
+      "tool_id": "sample-tool",
+      "effect": "allow",
+      "approval_required": false
+    }
+  ]
+}

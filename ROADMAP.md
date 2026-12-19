@@ -1,6 +1,6 @@
 # Agent Governance Toolkit — v1.0 delivery roadmap
 
-This repository is in programme planning. **No implementation is released yet.** Version targets below are delivery gates, not a promise of published intermediate releases or a release date.
+A first portable 1.0.0rc1 source candidate is being prepared. **No stable implementation is released yet.** Version targets below are delivery gates, not a promise of published intermediate releases or a release date.
 
 ## Product objective
 
@@ -13,6 +13,10 @@ CLI or library, versioned agent/tool registry, schema/policy validation, auditab
 ### Explicit non-goals
 
 Universal runtime, unconstrained remediation, central secret storage, remote administrative execution or unapproved deployments.
+
+## Release candidate scope and remaining acceptance
+
+Schema v1 manifest references, advisory policy evaluation, bound read-only drift plans and aggregate coverage. Live runtime enforcement, legacy migrations, directory/identity integrations and evidence-backed ownership/risk reporting are not implemented; issues #3, #4 and #6 retain the broader criteria. The original work packages remain open where broader acceptance has not been fulfilled. This candidate does not silently replace those requirements.
 
 ## Programme and work packages
 
