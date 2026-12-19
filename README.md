@@ -4,6 +4,10 @@ Manifest validation, advisory policy, and snapshot-based read-only reconciliatio
 
 **Release candidate 1.0.0rc1; not a stable v1.0 release.** This is a minimal portable implementation; existing private infrastructure, data, accounts and configurations are not bundled.
 
+## Tested environments
+
+The [public RC CI](https://github.com/zebadee2kk/agent-governance-toolkit/actions/runs/50516197362) passed Ubuntu Python 3.11/3.12/3.13, macOS Python 3.12 and Windows Python 3.12. Other runtime/OS combinations are not qualified.
+
 ## Quickstart
 Python 3.11+ (local verification on Python 3.12 and 3.13 Linux).
 ```bash
