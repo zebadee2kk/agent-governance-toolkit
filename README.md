@@ -35,6 +35,16 @@ Unknown/missing fields, wrong types, duplicate identities/rules and unknown refe
 
 - The freshness limit is carried in the plan and bound into its digest. Plan verification reuses that limit and rejects a mismatched explicit expected policy. CLI inputs must be regular files; exit code 0 for advisory operations means a report was produced, not authorization or successful runtime reconciliation.
 
+### Assemble inventory fragments from multiple sources
+
+Compose explicitly supplied version-1 inventory fragments into one manifest. For example:
+
+```sh
+agent-governance-toolkit assemble --input examples/fragment-agents.json --input examples/fragment-policy.json
+```
+
+Each fragment contains schema_version, agents, tools and rules arrays (which may be empty). The combined manifest is strictly validated, allowing references supplied by another fragment. Duplicate IDs or duplicate rules, conflicting records, malformed or unknown fields and unresolved references are refused rather than merged by precedence. Up to 16 explicitly supplied regular files; each at most 4 MB; combined limits match the existing manifest schema. Default output is aggregate coverage only. Use `--include-identifiers` explicitly if you need the full combined manifest locally; output can contain operator-supplied identities. Protect any redirected file and do not upload it. The assembled result can be used by the existing validate/evaluate/plan commands. Assembly does not discover a runtime, authenticate provenance, prove freshness, approve a capability or apply a change.
+
 ## Development and release
 
 Run the standard-library test suite: `PYTHONPATH=src python -m unittest discover -s tests -v` on POSIX shells, or install the package then run `python -m unittest discover -s tests -v`. See [architecture](docs/ARCHITECTURE.md), [threat model](docs/THREAT-MODEL.md), [validation](docs/VALIDATION.md), [roadmap](ROADMAP.md), [security](SECURITY.md), [contributing](CONTRIBUTING.md) and [release checklist](docs/RELEASE-CHECKLIST.md). Stable release, supported environments and publication of package artifacts require final qualification.
