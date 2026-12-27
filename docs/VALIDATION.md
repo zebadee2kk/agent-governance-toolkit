@@ -18,3 +18,13 @@ CI targets Ubuntu with Python 3.11, 3.12 and 3.13, macOS Python 3.12, and Window
 ## Recorded candidate evidence (19 December 2026)
 
 PR #11 public source RC; merged commit `077c1fc66fa9196d83386ee6a9accc3d724e1d40`, tree `5b4840869737b008fccd4227dfe8dd01889444a8`. [Main CI run](https://github.com/zebadee2kk/agent-governance-toolkit/actions/runs/50516197362) passed all five configured jobs (Ubuntu 3.11/3.12/3.13, macOS 3.12, Windows 3.12). 19 targeted tests passed per locally installed Linux Python 3.12/3.13 wheel, and independent synthetic regression probes passed. This is the tested RC environment matrix, not a claim for arbitrary runtime/OS combinations. The current docs-only update does not introduce new runtime behaviour.
+
+## Portable integration refinement — 2026-12-20
+
+From this package root, local Python 3.12.16 on Linux x86_64:
+
+- `PYTHONPATH=src python3 -B -m unittest discover -s tests -q`: 25/25 passed.
+- With pip 26.3, setuptools 84.2.1 and wheel 0.48.0 already installed, `PIP_NO_INDEX=1 python3 -m pip wheel --no-build-isolation --no-deps . --wheel-dir <temporary-dir>` built a wheel.
+- Fresh temporary venv: install the wheel with `PIP_NO_INDEX=1 python -m pip install --no-deps <wheel>`; then `python -B -m unittest discover -s tests -q`, `python -m pip check` and `agent-governance-toolkit demo`: 25/25 tests, dependency check and CLI demo passed. No package downloads or real provider/account access.
+
+These are author-run local checks on synthetic fixtures, not independent acceptance, cross-platform qualification of this revision, or stable release approval. Broader work packages remain open.

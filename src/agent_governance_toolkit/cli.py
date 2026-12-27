@@ -10,6 +10,7 @@ import stat
 
 from . import __version__
 from .core import validate,evaluate,plan,report,audit_decision
+from .snapshot import assemble
 
 
 def _unique(pairs):
@@ -50,6 +51,9 @@ def main(argv=None):
     r=sub.add_parser("report");r.add_argument("declared");r.add_argument("--observed");r.add_argument("--observed-at");r.add_argument("--now")
     s=sub.add_parser("plan");s.add_argument("declared");s.add_argument("observed");s.add_argument("--observed-at",required=True);s.add_argument("--now")
     s.add_argument("--include-identifiers",action="store_true",help="explicit detailed local plan output")
+    combine=sub.add_parser("assemble", help="Assemble explicitly supplied inventory fragments")
+    combine.add_argument("--input", action="append", required=True)
+    combine.add_argument("--include-identifiers", action="store_true", help="explicit local full manifest output")
     args=p.parse_args(argv)
     try:
         if args.mode=="demo":
@@ -59,6 +63,11 @@ def main(argv=None):
             issues=validate(_read(args.manifest))
             print(json.dumps({"valid":not issues,"issues":[asdict(i) for i in issues]},indent=2))
             return 1 if issues else 0
+        elif args.mode=="assemble":
+            if not 1 <= len(args.input) <= 16:
+                raise ValueError("invalid fragment count")
+            merged = assemble([_read(path) for path in args.input])
+            output = merged if args.include_identifiers else report(merged)
         elif args.mode=="evaluate":
             output=audit_decision(evaluate(_read(args.manifest),args.agent,args.tool))
         else:

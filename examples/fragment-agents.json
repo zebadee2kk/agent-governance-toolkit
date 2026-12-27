@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "agents": [
+    {"id":"sample-agent","owner":"sample-owner","role":"operator","runtime":"local","enabled":true}
+  ],
+  "tools": [],
+  "rules": []
+}

@@ -18,6 +18,10 @@ Universal runtime, unconstrained remediation, central secret storage, remote adm
 
 Schema v1 manifest references, advisory policy evaluation, bound read-only drift plans and aggregate coverage. Live runtime enforcement, legacy migrations, directory/identity integrations and evidence-backed ownership/risk reporting are not implemented; issues #3, #4 and #6 retain the broader criteria. The original work packages remain open where broader acceptance has not been fulfilled. This candidate does not silently replace those requirements.
 
+## Portable integration refinement (proposed candidate change)
+
+Combine explicit inventory fragments into a validated manifest with strict duplicate and cross-reference checks, aggregate default and explicit local detailed output. No automatic runtime discovery, live attestation, approval enforcement or deployment. Independent qualification and broader work package acceptance remain open.
+
 ## Programme and work packages
 
 The programme is tracked in [issue #1](https://github.com/zebadee2kk/agent-governance-toolkit/issues/1). Work package IDs are stable; the version prefixes identify delivery stages. All packages begin open; completion requires the acceptance criteria in the issue.
