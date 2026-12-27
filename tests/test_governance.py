@@ -82,6 +82,27 @@ class GovernanceTests(unittest.TestCase):
         observed["agents"][0]["enabled"]=True
         self.assertFalse(verify_plan(p,declared,observed,now=NOW))
 
+    def test_plan_refuses_ambiguous_manifests(self):
+        ambiguous=manifest();ambiguous["agents"].append(ambiguous["agents"][0]|{"enabled":False})
+        for declared,observed in ((ambiguous,manifest()),(manifest(),ambiguous)):
+            with self.subTest(declared=declared is ambiguous),self.assertRaises(ValueError):
+                plan(declared,observed,observed_at=OBS,now=NOW)
+
+    def test_binding_covers_manifest_content_as_well_as_changes(self):
+        first=manifest();second=manifest();second["agents"][0]["owner"]="another-owner"
+        a,b=(plan(m,deepcopy(m),observed_at=OBS,now=NOW) for m in (first,second))
+        self.assertEqual(a.changes,b.changes)
+        self.assertNotEqual(a.binding,b.binding)
+
+    def test_plan_and_report_do_not_change_their_inputs(self):
+        declared=allow(manifest());declared["agents"].insert(0,declared["agents"][0]|{"id":"z-agent"})
+        observed=manifest()
+        before=deepcopy((declared,observed))
+        candidate=plan(declared,observed,observed_at=OBS,now=NOW)
+        verify_plan(candidate,declared,observed,now=NOW)
+        report(declared,observed,observed_at=OBS,now=NOW)
+        self.assertEqual((declared,observed),before)
+
     def test_stale_or_future_observation(self):
         for ts in ("2025-12-20T12:00:00Z","2026-01-02T12:00:00Z","2026-01-01"):
             with self.subTest(ts=ts),self.assertRaises(ValueError):
